@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة الأسئلة - Sami</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2293099513345568" crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; background: #000; color: #fff; padding: 28px 16px 48px; text-align: center; }
+  h1 { font-size: 2rem; margin-bottom: 6px; }
+  p.sub { color: #bbb; margin-bottom: 20px; }
+  .tabs { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; flex-wrap: wrap; }
+  .tabs button, .btn { background: #1c1c1c; color: #fff; border: 1px solid #333; padding: 11px 22px; border-radius: 999px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .tabs button.active, .btn.primary { background: #fff; color: #000; }
+  .panel { max-width: 560px; margin: 0 auto; text-align: right; }
+  label { display: block; margin: 14px 0 6px; color: #ddd; font-weight: 700; }
+  input[type=text], select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #333; background: #111; color: #fff; font-size: 1rem; }
+  .row { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  .qitem { background: #111; border: 1px solid #2b2b2b; border-radius: 14px; padding: 14px; margin-top: 12px; }
+  .qitem .opts { color: #aaa; font-size: .92rem; margin-top: 6px; line-height: 1.7; }
+  .qitem .correct { color: #7ee787; }
+  .qitem button { margin-top: 10px; background: none; border: 1px solid #552222; color: #ff8a8a; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
+  .empty { color: #888; margin-top: 20px; text-align: center; }
+  .progress { color: #ffd54d; margin-bottom: 12px; font-weight: 700; text-align: center; }
+  .question { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; line-height: 1.5; text-align: center; }
+  .answers { display: grid; gap: 12px; }
+  .answers button { background: #161616; color: #fff; border: 1px solid #333; padding: 16px; border-radius: 14px; font-size: 1.1rem; cursor: pointer; text-align: right; }
+  .answers button.right { background: #123d1e; border-color: #2ea043; }
+  .answers button.wrong { background: #4a1515; border-color: #d33; }
+  .result { font-size: 1.6rem; font-weight: 800; text-align: center; line-height: 1.7; }
+  .msg { color: #ffd54d; min-height: 1.5em; margin-top: 14px; text-align: center; }
+  footer { margin-top: 36px; color: #777; font-size: .9rem; }
+  footer a { color: #aaa; margin: 0 8px; }
+</style>
+</head>
+<body>
+  <h1>❓ لعبة الأسئلة</h1>
+  <p class="sub">اكتب أسئلتك بنفسك، احفظها، والعب بها أو ارسلها لصديقك</p>
+
+  <div class="tabs">
+    <button id="tabEdit" class="active">✏️ اكتب أسئلتي</button>
+    <button id="tabPlay">🎮 العب</button>
+  </div>
+
+  <div class="panel" id="editPanel">
+    <label for="qText">السؤال</label>
+    <input type="text" id="qText" placeholder="مثال: من فاز بكأس العالم 2022؟">
+    <label for="opt1">الخيار الأول</label>
+    <input type="text" id="opt1" placeholder="الخيار الأول">
+    <label for="opt2">الخيار الثاني</label>
+    <input type="text" id="opt2" placeholder="الخيار الثاني">
+    <label for="opt3">الخيار الثالث</label>
+    <input type="text" id="opt3" placeholder="الخيار الثالث">
+    <label for="opt4">الخيار الرابع</label>
+    <input type="text" id="opt4" placeholder="الخيار الرابع">
+    <label for="correctSel">الجواب الصحيح</label>
+    <select id="correctSel">
+      <option value="0">الخيار الأول</option>
+      <option value="1">الخيار الثاني</option>
+      <option value="2">الخيار الثالث</option>
+      <option value="3">الخيار الرابع</option>
+    </select>
+    <div class="row">
+      <button class="btn primary" id="addBtn">➕ أضف السؤال</button>
+      <button class="btn" id="shareBtn">🔗 انسخ رابط الأسئلة</button>
+    </div>
+    <div class="msg" id="editMsg"></div>
+    <div id="qList"></div>
+  </div>
+
+  <div class="panel" id="playPanel" style="display:none">
+    <div id="playArea"></div>
+  </div>
+
+  <footer>
+    <a href="index.html">الرئيسية</a>
+    <a href="game.html">لعبة X و O</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="contact.html">تواصل معي</a>
+  </footer>
+
+<script>
+  var KEY = 'sami-quiz-questions';
+  var questions = [];
+  try { questions = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { questions = []; }
+
+  // أسئلة جاية من رابط صديق
+  if (location.hash.indexOf('#q=') === 0) {
+    try {
+      var shared = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
+      if (Array.isArray(shared) && shared.length) {
+        questions = shared;
+        save();
+        history.replaceState(null, '', location.pathname);
+      }
+    } catch (e) {}
+  }
+
+  function save() { localStorage.setItem(KEY, JSON.stringify(questions)); }
+  function el(id) { return document.getElementById(id); }
+
+  function showTab(play) {
+    el('editPanel').style.display = play ? 'none' : 'block';
+    el('playPanel').style.display = play ? 'block' : 'none';
+    el('tabEdit').classList.toggle('active', !play);
+    el('tabPlay').classList.toggle('active', play);
+    if (play) startPlay();
+  }
+  el('tabEdit').addEventListener('click', function () { showTab(false); });
+  el('tabPlay').addEventListener('click', function () { showTab(true); });
+
+  function renderList() {
+    var list = el('qList');
+    list.innerHTML = '';
+    if (!questions.length) {
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'ما عندك أسئلة بعد، اكتب أول سؤال فوق 👆';
+      list.appendChild(p);
+      return;
+    }
+    questions.forEach(function (q, i) {
+      var div = document.createElement('div');
+      div.className = 'qitem';
+      var title = document.createElement('div');
+      title.textContent = (i + 1) + '. ' + q.q;
+      div.appendChild(title);
+      var opts = document.createElement('div');
+      opts.className = 'opts';
+      q.options.forEach(function (o, j) {
+        var line = document.createElement('div');
+        if (j === q.correct) line.className = 'correct';
+        line.textContent = (j === q.correct ? '✅ ' : '• ') + o;
+        opts.appendChild(line);
+      });
+      div.appendChild(opts);
+      var del = document.createElement('button');
+      del.textContent = '🗑 احذف السؤال';
+      del.addEventListener('click', function () {
+        questions.splice(i, 1);
+        save(); renderList();
+      });
+      div.appendChild(del);
+      list.appendChild(div);
+    });
+  }
+
+  el('addBtn').addEventListener('click', function () {
+    var q = el('qText').value.trim();
+    var options = [el('opt1').value.trim(), el('opt2').value.trim(), el('opt3').value.trim(), el('opt4').value.trim()];
+    if (!q || options.some(function (o) { return !o; })) {
+      el('editMsg').textContent = 'عبّ السؤال والخيارات الأربعة كلها أول';
+      return;
+    }
+    questions.push({ q: q, options: options, correct: parseInt(el('correctSel').value, 10) });
+    save(); renderList();
+    ['qText', 'opt1', 'opt2', 'opt3', 'opt4'].forEach(function (id) { el(id).value = ''; });
+    el('editMsg').textContent = '✅ انضاف السؤال، عندك الحين ' + questions.length + ' سؤال';
+  });
+
+  el('shareBtn').addEventListener('click', function () {
+    if (!questions.length) {
+      el('editMsg').textContent = 'أضف سؤال واحد على الأقل أول';
+      return;
+    }
+    var link = location.origin + location.pathname + '#q=' + btoa(unescape(encodeURIComponent(JSON.stringify(questions))));
+    function done() { el('editMsg').textContent = '✅ انسخ الرابط وارسله لصديقك، بيفتح على أسئلتك على طول'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { prompt('انسخ الرابط:', link); });
+    } else {
+      prompt('انسخ الرابط:', link);
+    }
+  });
+
+  var idx = 0, score = 0, locked = false;
+  function startPlay() {
+    idx = 0; score = 0;
+    renderQuestion();
+  }
+  function renderQuestion() {
+    var area = el('playArea');
+    area.innerHTML = '';
+    if (!questions.length) {
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = 'ما فيه أسئلة بعد، روح «اكتب أسئلتي» وأضف أسئلتك أول ✏️';
+      area.appendChild(p);
+      return;
+    }
+    if (idx >= questions.length) {
+      var res = document.createElement('div');
+      res.className = 'result';
+      res.textContent = '🏆 خلصت! نتيجتك ' + score + ' من ' + questions.length;
+      area.appendChild(res);
+      var row = document.createElement('div');
+      row.className = 'row';
+      var again = document.createElement('button');
+      again.className = 'btn primary';
+      again.textContent = '🔄 العب من جديد';
+      again.addEventListener('click', startPlay);
+      row.appendChild(again);
+      area.appendChild(row);
+      return;
+    }
+    locked = false;
+    var q = questions[idx];
+    var prog = document.createElement('div');
+    prog.className = 'progress';
+    prog.textContent = 'السؤال ' + (idx + 1) + ' من ' + questions.length + ' · نقاطك: ' + score;
+    area.appendChild(prog);
+    var qt = document.createElement('div');
+    qt.className = 'question';
+    qt.textContent = q.q;
+    area.appendChild(qt);
+    var answers = document.createElement('div');
+    answers.className = 'answers';
+    q.options.forEach(function (o, j) {
+      var b = document.createElement('button');
+      b.textContent = o;
+      b.addEventListener('click', function () {
+        if (locked) return;
+        locked = true;
+        var buttons = answers.querySelectorAll('button');
+        buttons[q.correct].classList.add('right');
+        if (j === q.correct) { score++; } else { b.classList.add('wrong'); }
+        setTimeout(function () { idx++; renderQuestion(); }, 1100);
+      });
+      answers.appendChild(b);
+    });
+    area.appendChild(answers);
+  }
+
+  renderList();
+</script>
+</body>
+</html>
