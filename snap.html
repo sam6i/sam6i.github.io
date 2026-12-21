@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حفظ مقاطعي من سناب شات - Sami</title>
+<meta name="description" content="أداة لحفظ مقاطع وصور حسابك الخاصة من نسخة بيانات سناب شات، على جهازك مباشرة.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2293099513345568" crossorigin="anonymous"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#000; color:#fff; font-family:-apple-system,system-ui,"Segoe UI",Tahoma,Arial,sans-serif; line-height:1.7; }
+  main { max-width:680px; margin:0 auto; padding:28px 18px 48px; }
+  h1 { font-size:1.7rem; margin:0 0 6px; }
+  .sub { color:#bbb; margin:0 0 22px; }
+  .card { background:#151515; border:1px solid #2a2a2a; border-radius:18px; padding:18px; margin:16px 0; }
+  .card h2 { font-size:1.15rem; margin:0 0 10px; }
+  ol { margin:0; padding-inline-start:22px; }
+  li { margin:6px 0; }
+  .note { color:#ffd60a; }
+  .muted { color:#aaa; font-size:.95rem; }
+  label.upload { display:block; text-align:center; background:#fffc00; color:#000; font-weight:700;
+    border-radius:14px; padding:16px; cursor:pointer; font-size:1.05rem; }
+  input[type=file] { display:none; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; }
+  button { background:#262626; color:#fff; border:1px solid #3a3a3a; border-radius:999px;
+    padding:8px 16px; font-size:1rem; cursor:pointer; font-family:inherit; }
+  button.active { background:#fffc00; color:#000; border-color:#fffc00; font-weight:700; }
+  .item { background:#151515; border:1px solid #2a2a2a; border-radius:16px; padding:14px; margin:12px 0; }
+  .item .name { word-break:break-all; font-size:.95rem; }
+  .item .meta { color:#aaa; font-size:.9rem; }
+  .item video, .item img { width:100%; max-height:70vh; border-radius:12px; margin-top:10px; background:#000; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .row button.save { background:#fffc00; color:#000; border-color:#fffc00; font-weight:700; }
+  #status { min-height:1.7em; }
+  a { color:#fffc00; }
+  nav { text-align:center; margin-top:28px; color:#aaa; }
+  nav a { margin:0 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>👻 حفظ مقاطعي من سناب شات</h1>
+  <p class="sub">أداة لحفظ مقاطعك وصورك الخاصة من حسابك أنت، وتشتغل على الآيفون. ملفاتك تنفتح في جوالك بس، ما تنرسل لأي خادم.</p>
+
+  <section class="card">
+    <h2>١) اطلب نسخة مقاطعك من سناب شات</h2>
+    <ol>
+      <li>افتح سناب شات واضغط صورة حسابك، ثم ⚙️ الإعدادات.</li>
+      <li>انزل إلى <b>Privacy Controls</b> ثم <b>My Data</b>، وسجّل دخولك إذا طلب.</li>
+      <li>فعّل <b>Export your Memories</b> (وChat Media إذا تبغى مقاطع المحادثات بعد)، وفعّل <b>Export JSON Files</b> إذا ظهر لك، واختر <b>All time</b>.</li>
+      <li>اضغط إرسال الطلب، وانتظر إيميل سناب شات أن نسختك جاهزة.</li>
+      <li><span class="note">نزّل كل ملفات ZIP اللي توصلك بسرعة</span>، لأن رابط التصدير مؤقت وينتهي بعد أيام. الحسابات الكبيرة تجيها النسخة مقسمة أكثر من ملف، وكل ملف فيه مقاطع مختلفة.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>٢) ارفع ملف النسخة هنا</h2>
+    <p class="muted">تقدر ترفع ملف ZIP مثل ما وصلك، أو ملف <span dir="ltr">memories_history.json</span> أو <span dir="ltr">.html</span> إذا فكيت الضغط. إذا النسخة كبيرة، ارفع كل جزء ZIP لحاله عشان ما يثقل على جوالك.</p>
+    <label class="upload" for="files">📂 اختر ملف النسخة</label>
+    <input id="files" type="file" multiple accept=".zip,.json,.html,.htm,.mp4,.mov,.m4v,.jpg,.jpeg,.png,.webp,.gif,application/zip,application/json,text/html,video/*,image/*">
+    <p id="status" class="muted" role="status"></p>
+    <div class="filters" id="filters" hidden>
+      <button data-filter="all" class="active">الكل</button>
+      <button data-filter="video">🎬 المقاطع</button>
+      <button data-filter="image">🖼️ الصور</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣) احفظ اللي تبغاه</h2>
+    <p class="muted">اضغط «معاينة» لتشوف المقطع، ثم «حفظ / مشاركة» واختر <b>حفظ الصورة أو الفيديو</b> عشان ينحفظ في صورك، أو «تنزيل» عشان ينحفظ في ملفاتك.</p>
+  </section>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="contact.html">تواصل معي</a>
+  </nav>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var input = document.getElementById("files");
+  var statusEl = document.getElementById("status");
+  var listEl = document.getElementById("list");
+  var filtersEl = document.getElementById("filters");
+  var items = []; // {name, kind:'video'|'image', date, getBlob:fn|null, url:string|null, overlay:bool}
+  var seenUrls = {};
+  var filter = "all";
+
+  var VIDEO = { mp4:1, mov:1, m4v:1, webm:1 };
+  var IMAGE = { jpg:1, jpeg:1, png:1, webp:1, gif:1, heic:1 };
+
+  function ext(name) {
+    var m = /\.([a-z0-9]+)(?:\?|#|$)/i.exec(name || "");
+    return m ? m[1].toLowerCase() : "";
+  }
+  function kindOf(name, hint) {
+    if (hint) {
+      var h = String(hint).toLowerCase();
+      if (h.indexOf("video") !== -1) return "video";
+      if (h.indexOf("image") !== -1 || h.indexOf("photo") !== -1) return "image";
+    }
+    var e = ext(name);
+    if (VIDEO[e]) return "video";
+    if (IMAGE[e]) return "image";
+    return null;
+  }
+  function baseName(path) {
+    return String(path || "").split("/").pop() || "snap";
+  }
+  function dateFromName(name) {
+    var m = /(\d{4}-\d{2}-\d{2})/.exec(name || "");
+    return m ? m[1] : "";
+  }
+  function setStatus(msg) { statusEl.textContent = msg; }
+
+  function addItem(item) {
+    if (!item.kind) return;
+    if (item.url) {
+      if (seenUrls[item.url]) return;
+      seenUrls[item.url] = 1;
+    }
+    items.push(item);
+  }
+
+  // ---- Old export format: download links inside JSON / HTML ----
+  function collectFromJson(node) {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { node.forEach(collectFromJson); return; }
+    var url = node["Media Download Url"] || node["Download Link"] || node["Download URL"] || null;
+    if (url && typeof url === "string" && /^https:\/\//i.test(url) && url !== "N/A") {
+      addItem({
+        name: baseName(url.split("?")[0]) || "snap",
+        kind: kindOf(url, node["Media Type"] || node["Type"]) || "video",
+        date: node["Date"] || "",
+        url: url,
+        getBlob: null,
+        overlay: false
+      });
+    }
+    Object.keys(node).forEach(function (k) { collectFromJson(node[k]); });
+  }
+
+  function collectFromHtml(text) {
+    var re = /href\s*=\s*["'](https:\/\/[^"']+)["']/gi, m;
+    while ((m = re.exec(text)) !== null) {
+      var url = m[1].replace(/&amp;/g, "&");
+      if (url.indexOf("snapchat.com") === -1) continue;
+      if (url.indexOf("/dmd/") === -1 && !kindOf(url)) continue;
+      addItem({
+        name: baseName(url.split("?")[0]) || "snap",
+        kind: kindOf(url) || "video",
+        date: "",
+        url: url,
+        getBlob: null,
+        overlay: false
+      });
+    }
+  }
+
+  // ---- New export format: media files bundled inside the ZIP ----
+  function collectFromZip(file) {
+    if (typeof JSZip === "undefined") {
+      return Promise.reject(new Error("no-jszip"));
+    }
+    return JSZip.loadAsync(file).then(function (zip) {
+      var jobs = [];
+      zip.forEach(function (path, entry) {
+        if (entry.dir) return;
+        var name = baseName(path);
+        var kind = kindOf(name);
+        if (kind) {
+          addItem({
+            name: name,
+            kind: kind,
+            date: dateFromName(name),
+            url: null,
+            overlay: /-overlay\./i.test(name),
+            getBlob: (function (e) {
+              var cached = null;
+              return function () {
+                if (!cached) cached = e.async("blob");
+                return cached;
+              };
+            })(entry)
+          });
+        } else if (/memories_history\.(json|html?)$/i.test(name)) {
+          jobs.push(entry.async("string").then(function (text) {
+            if (/\.json$/i.test(name)) {
+              try { collectFromJson(JSON.parse(text)); } catch (e) { /* ignore */ }
+            } else {
+              collectFromHtml(text);
+            }
+          }));
+        }
+      });
+      return Promise.all(jobs);
+    });
+  }
+
+  function handleFile(file) {
+    var e = ext(file.name);
+    if (e === "zip") return collectFromZip(file);
+    if (e === "json") {
+      return file.text().then(function (text) { collectFromJson(JSON.parse(text)); });
+    }
+    if (e === "html" || e === "htm") {
+      return file.text().then(collectFromHtml);
+    }
+    var kind = kindOf(file.name, file.type);
+    if (kind) {
+      addItem({
+        name: file.name, kind: kind, date: dateFromName(file.name),
+        url: null, overlay: /-overlay\./i.test(file.name),
+        getBlob: function () { return Promise.resolve(file); }
+      });
+    }
+    return Promise.resolve();
+  }
+
+  // ---- Rendering ----
+  function mimeFor(item, blob) {
+    if (blob && blob.type) return blob.type;
+    var e = ext(item.name);
+    var map = { mp4:"video/mp4", mov:"video/quicktime", m4v:"video/x-m4v",
+      jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", webp:"image/webp", gif:"image/gif" };
+    return map[e] || (item.kind === "video" ? "video/mp4" : "image/jpeg");
+  }
+  function fileNameFor(item) {
+    if (ext(item.name)) return item.name;
+    return (item.date ? item.date + "-" : "") + "snap." + (item.kind === "video" ? "mp4" : "jpg");
+  }
+
+  function render() {
+    listEl.textContent = "";
+    var shown = items.filter(function (it) { return filter === "all" || it.kind === filter; });
+    shown.sort(function (a, b) {
+      if (a.overlay !== b.overlay) return a.overlay ? 1 : -1;
+      return String(b.date || b.name).localeCompare(String(a.date || a.name));
+    });
+    filtersEl.hidden = items.length === 0;
+    if (!items.length) return;
+    var videos = items.filter(function (i) { return i.kind === "video"; }).length;
+    setStatus("لقيت " + items.length + " ملف: " + videos + " مقطع و" + (items.length - videos) + " صورة. المعروض الحين " + shown.length + ".");
+
+    shown.forEach(function (item) {
+      var box = document.createElement("div");
+      box.className = "item";
+
+      var title = document.createElement("div");
+      title.className = "name";
+      title.textContent = (item.kind === "video" ? "🎬 " : "🖼️ ") + item.name +
+        (item.overlay ? " (طبقة النص والملصقات)" : "");
+      box.appendChild(title);
+
+      if (item.date) {
+        var meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = "التاريخ: " + item.date;
+        box.appendChild(meta);
+      }
+
+      var mediaHolder = document.createElement("div");
+      box.appendChild(mediaHolder);
+
+      var row = document.createElement("div");
+      row.className = "row";
+
+      function showMedia(src) {
+        mediaHolder.textContent = "";
+        var el = document.createElement(item.kind === "video" ? "video" : "img");
+        el.src = src;
+        if (item.kind === "video") { el.controls = true; el.playsInline = true; el.preload = "metadata"; }
+        else { el.alt = item.name; el.loading = "lazy"; }
+        mediaHolder.appendChild(el);
+      }
+      function blobUrl() {
+        return item.getBlob().then(function (blob) {
+          return { blob: blob, src: URL.createObjectURL(blob) };
+        });
+      }
+
+      var previewBtn = document.createElement("button");
+      previewBtn.textContent = "▶️ معاينة";
+      previewBtn.addEventListener("click", function () {
+        if (item.url) { showMedia(item.url); return; }
+        previewBtn.disabled = true;
+        blobUrl().then(function (r) { showMedia(r.src); })
+          .catch(function () { setStatus("ما قدرت أفتح " + item.name + "، جرّب زر التنزيل."); })
+          .then(function () { previewBtn.disabled = false; });
+      });
+      row.appendChild(previewBtn);
+
+      var saveBtn = document.createElement("button");
+      saveBtn.className = "save";
+      saveBtn.textContent = "💾 حفظ / مشاركة";
+      saveBtn.addEventListener("click", function () {
+        if (item.url) { window.open(item.url, "_blank"); return; }
+        saveBtn.disabled = true;
+        item.getBlob().then(function (blob) {
+          var file = new File([blob], fileNameFor(item), { type: mimeFor(item, blob) });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            return navigator.share({ files: [file] });
+          }
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = fileNameFor(item);
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          return null;
+        }).catch(function (err) {
+          if (!err || err.name !== "AbortError") {
+            setStatus("ما تم الحفظ، جرّب «تنزيل» أو افتح المعاينة واحفظ منها.");
+          }
+        }).then(function () { saveBtn.disabled = false; });
+      });
+      row.appendChild(saveBtn);
+
+      var dlBtn = document.createElement("button");
+      dlBtn.textContent = "⬇️ تنزيل";
+      dlBtn.addEventListener("click", function () {
+        if (item.url) { window.open(item.url, "_blank"); return; }
+        dlBtn.disabled = true;
+        blobUrl().then(function (r) {
+          var a = document.createElement("a");
+          a.href = r.src;
+          a.download = fileNameFor(item);
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }).catch(function () { setStatus("ما قدرت أنزّل " + item.name + "."); })
+          .then(function () { dlBtn.disabled = false; });
+      });
+      row.appendChild(dlBtn);
+
+      box.appendChild(row);
+      listEl.appendChild(box);
+    });
+  }
+
+  filtersEl.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-filter]");
+    if (!btn) return;
+    filter = btn.getAttribute("data-filter");
+    filtersEl.querySelectorAll("button").forEach(function (b) {
+      b.classList.toggle("active", b === btn);
+    });
+    render();
+  });
+
+  input.addEventListener("change", function () {
+    var files = Array.prototype.slice.call(input.files || []);
+    if (!files.length) return;
+    setStatus("جارٍ قراءة الملفات في جوالك...");
+    var chain = Promise.resolve();
+    files.forEach(function (file) {
+      chain = chain.then(function () { return handleFile(file); });
+    });
+    chain.then(function () {
+      if (!items.length) {
+        setStatus("ما لقيت مقاطع في الملف. تأكد أنك فعّلت Export your Memories في طلبك، وارفع كل أجزاء ZIP، أو ارفع ملف memories_history.json.");
+      }
+      render();
+    }).catch(function (err) {
+      if (err && err.message === "no-jszip") {
+        setStatus("ما قدرت أحمّل قارئ ملفات ZIP، تأكد من الإنترنت وحدّث الصفحة، أو فك ضغط الملف وارفع memories_history.json.");
+      } else {
+        setStatus("صار خطأ في قراءة الملف. إذا كان ZIP كبير، جرّب ترفع كل جزء لحاله، أو فك الضغط وارفع ملفات المقاطع نفسها.");
+      }
+      render();
+    }).then(function () { input.value = ""; });
+  });
+})();
+</script>
+</body>
+</html>
