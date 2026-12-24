@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كمبيوتر سامي</title>
+<meta name="description" content="سطح مكتب داخل المتصفح: افتح المواقع في نوافذ مثل الكمبيوتر">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:#fff;background:#0b1026}
+#desktop{position:fixed;inset:0 0 54px 0;overflow:hidden;background:radial-gradient(1000px 600px at 85% -10%,#7c3aed 0,transparent 55%),radial-gradient(800px 520px at 0 115%,#0ea5a4 0,transparent 55%),linear-gradient(150deg,#111a4d,#0b1026 60%,#062a33)}
+#desktop.w2{background:radial-gradient(900px 560px at 15% -10%,#f59e0b 0,transparent 55%),linear-gradient(150deg,#3b0764,#160a2e 60%,#3a0d2e)}
+#desktop.w3{background:radial-gradient(900px 560px at 85% 0,#22c55e 0,transparent 50%),linear-gradient(150deg,#052e22,#04150f 65%,#0a2a3a)}
+#desktop.w4{background:radial-gradient(900px 560px at 50% -20%,#ec4899 0,transparent 55%),linear-gradient(160deg,#1e1b4b,#090914 65%)}
+.icons{position:absolute;top:16px;inset-inline-start:16px;display:grid;gap:14px;z-index:1}
+.dicon{width:86px;text-align:center;cursor:pointer;padding:8px 4px;border-radius:14px;border:1px solid transparent;background:transparent;color:#fff;font-family:inherit}
+.dicon:hover,.dicon:focus{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25)}
+.dicon .e{font-size:38px;line-height:1.15;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.dicon .t{font-size:13px;font-weight:600;text-shadow:0 2px 6px rgba(0,0,0,.7);margin-top:3px}
+.win{position:absolute;width:min(760px,94vw);height:min(520px,78vh);background:#f4f6fb;color:#111;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+.win.max{inset:8px!important;width:auto!important;height:auto!important}
+.titlebar{height:46px;flex:0 0 46px;background:linear-gradient(180deg,#2b3350,#1d243d);color:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;cursor:grab;touch-action:none;user-select:none}
+.titlebar:active{cursor:grabbing}
+.titlebar .ttl{font-weight:700;font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbtn{width:32px;height:32px;border-radius:9px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+.wbtn:hover{background:rgba(255,255,255,.28)}
+.wbtn.close:hover{background:#e11d48}
+.body{flex:1;overflow:auto;position:relative;background:#fff}
+.body iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.toolbar{display:flex;gap:8px;padding:10px;background:#e8ecf6;border-bottom:1px solid #d4daea;align-items:center;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:160px;border:1px solid #c3cbdf;border-radius:999px;padding:10px 16px;font-size:15px;font-family:inherit;direction:ltr;text-align:left}
+.tbtn{background:#2b3350;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.tbtn.ghost{background:#fff;color:#2b3350;border:1px solid #c3cbdf}
+.marks{display:flex;gap:8px;padding:0 10px 10px;background:#e8ecf6;flex-wrap:wrap}
+.mark{background:#fff;border:1px solid #c3cbdf;border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.pad{padding:18px;line-height:1.9}
+.pad h2{margin-bottom:10px}
+textarea.notes{width:100%;height:calc(100% - 52px);border:0;resize:none;padding:18px;font-size:17px;line-height:1.9;font-family:inherit;outline:none;background:#fffbe6}
+.calc{padding:18px;max-width:340px;margin:0 auto}
+.calc .disp{background:#111827;color:#fff;border-radius:14px;padding:18px;font-size:32px;text-align:left;direction:ltr;min-height:76px;word-break:break-all;margin-bottom:12px}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.calc button{padding:16px 0;font-size:19px;border:0;border-radius:14px;background:#e8ecf6;cursor:pointer;font-family:inherit;font-weight:700}
+.calc button.op{background:#2b3350;color:#fff}
+.calc button.eq{background:#16a34a;color:#fff}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;padding:18px}
+.file{text-align:center;text-decoration:none;color:#111;background:#f0f3fa;border:1px solid #dde3f0;border-radius:16px;padding:16px 8px;cursor:pointer;font-family:inherit}
+.file .e{font-size:36px}.file .t{font-size:13px;font-weight:600;margin-top:5px}
+.walls{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.wall{width:110px;height:72px;border-radius:14px;border:3px solid transparent;cursor:pointer}
+.wall.on{border-color:#2b3350}
+#taskbar{position:fixed;inset-inline:0;bottom:0;height:54px;background:rgba(13,17,34,.88);backdrop-filter:blur(14px);display:flex;align-items:center;gap:8px;padding:0 10px;z-index:9999;border-top:1px solid rgba(255,255,255,.16)}
+#startBtn{background:linear-gradient(135deg,#6d5cff,#00a3ff);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}
+.task{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:9px 14px;cursor:pointer;font-family:inherit;font-size:14px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task.on{background:rgba(255,255,255,.3)}
+#clock{margin-inline-start:auto;text-align:center;font-size:13px;line-height:1.35;min-width:86px}
+#startMenu{position:fixed;bottom:62px;inset-inline-start:10px;width:min(320px,92vw);background:rgba(20,25,45,.96);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:16px;z-index:10000;display:none;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#startMenu.open{display:block}
+#startMenu h3{margin-bottom:12px}
+#startMenu button{display:flex;width:100%;gap:10px;align-items:center;background:rgba(255,255,255,.09);color:#fff;border:0;border-radius:13px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:15px;text-align:start}
+#startMenu button:hover{background:rgba(255,255,255,.18)}
+#startMenu a{color:#bcd0ff;font-size:14px}
+@media(max-width:640px){.icons{grid-template-columns:repeat(2,86px)}.win{height:min(560px,80vh)}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2293099513345568" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="desktop">
+  <div class="icons" id="icons"></div>
+</div>
+
+<div id="startMenu">
+  <h3>💻 كمبيوتر سامي</h3>
+  <div id="startApps"></div>
+  <a href="index.html">← رجوع لموقع سامي الرئيسي</a>
+</div>
+
+<div id="taskbar">
+  <button id="startBtn" type="button">⊞ ابدأ</button>
+  <div id="tasks" style="display:flex;gap:8px;overflow:hidden"></div>
+  <div id="clock"></div>
+</div>
+
+<script>
+var APPS=[
+{id:'browser',e:'🌐',t:'المتصفح'},
+{id:'files',e:'📁',t:'ملفاتي'},
+{id:'notes',e:'📝',t:'الملاحظات'},
+{id:'calc',e:'🧮',t:'الحاسبة'},
+{id:'game',e:'🎮',t:'لعبة X و O'},
+{id:'site',e:'🏠',t:'موقع سامي'},
+{id:'settings',e:'⚙️',t:'الإعدادات'}];
+var desktop=document.getElementById('desktop'),zTop=10,openWins={};
+var iconsEl=document.getElementById('icons'),startApps=document.getElementById('startApps');
+APPS.forEach(function(a){
+  var b=document.createElement('button');b.type='button';b.className='dicon';
+  b.innerHTML='<div class="e">'+a.e+'</div><div class="t">'+a.t+'</div>';
+  b.addEventListener('click',function(){openApp(a.id)});iconsEl.appendChild(b);
+  var s=document.createElement('button');s.type='button';s.textContent=a.e+' '+a.t;
+  s.addEventListener('click',function(){toggleStart(false);openApp(a.id)});startApps.appendChild(s);
+});
+function toggleStart(force){
+  var m=document.getElementById('startMenu');
+  m.classList.toggle('open',typeof force==='boolean'?force:!m.classList.contains('open'));
+}
+document.getElementById('startBtn').addEventListener('click',function(){toggleStart()});
+desktop.addEventListener('pointerdown',function(e){if(e.target===desktop)toggleStart(false)});
+
+function appBody(id){
+  if(id==='browser')return '<div style="display:flex;flex-direction:column;height:100%">'+
+    '<div class="toolbar"><input id="addr" type="text" placeholder="اكتب رابط موقع أو كلمة بحث... مثال: wikipedia.org" value="https://ar.wikipedia.org">'+
+    '<button class="tbtn" id="goBtn" type="button">افتح</button>'+
+    '<button class="tbtn ghost" id="extBtn" type="button">تبويب جديد ↗</button></div>'+
+    '<div class="marks">'+
+    [['ويكيبيديا','https://ar.wikipedia.org'],['موقع سامي','index.html'],['لعبة X و O','game.html?v=8'],
+     ['أخبار السعودية','https://www.spa.gov.sa'],['طقس','https://wttr.in/Riyadh?lang=ar']]
+     .map(function(m){return '<button type="button" class="mark" data-url="'+m[1]+'">'+m[0]+'</button>'}).join('')+
+    '</div><div style="flex:1;position:relative"><iframe id="webframe" title="متصفح" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>'+
+    '<div style="padding:8px 12px;background:#fff7d6;color:#665;font-size:13px">إذا ظهرت الصفحة فاضية، فالموقع يمنع الفتح داخل نوافذ. اضغط «تبويب جديد ↗» وبيفتح لك برا.</div></div>';
+  if(id==='files')return '<div class="files">'+
+    [['🏠','موقع سامي','index.html'],['🎮','لعبة X و O','game.html?v=8'],['ℹ️','من أنا','about.html'],
+     ['📰','المدونة','blog.html'],['🔒','الخصوصية','privacy.html'],['✉️','تواصل معي','contact.html']]
+     .map(function(f){return '<button type="button" class="file" data-open="'+f[2]+'"><div class="e">'+f[0]+'</div><div class="t">'+f[1]+'</div></button>'}).join('')+'</div>';
+  if(id==='notes')return '<div style="height:100%"><div class="toolbar"><b>ملاحظاتك تنحفظ في متصفحك تلقائيًا</b></div>'+
+    '<textarea class="notes" id="notesArea" placeholder="اكتب هنا..."></textarea></div>';
+  if(id==='calc')return '<div class="calc"><div class="disp" id="calcDisp">0</div><div class="keys">'+
+    ['C','÷','×','⌫','7','8','9','-','4','5','6','+','1','2','3','=','0','.']
+    .map(function(k){var cls=k==='='?'eq':('C÷×⌫-+'.indexOf(k)>-1?'op':'');
+      return '<button type="button" class="'+cls+'" data-k="'+k+'"'+(k==='0'?' style="grid-column:span 2"':'')+'>'+k+'</button>'}).join('')+'</div></div>';
+  if(id==='game')return '<iframe title="لعبة X و O" src="game.html?v=8"></iframe>';
+  if(id==='site')return '<iframe title="موقع سامي" src="index.html"></iframe>';
+  if(id==='settings')return '<div class="pad"><h2>⚙️ الإعدادات</h2><p>اختر خلفية سطح المكتب:</p><div class="walls">'+
+    [['','linear-gradient(150deg,#111a4d,#0ea5a4)'],['w2','linear-gradient(150deg,#f59e0b,#3b0764)'],
+     ['w3','linear-gradient(150deg,#052e22,#22c55e)'],['w4','linear-gradient(150deg,#ec4899,#1e1b4b)']]
+     .map(function(w){return '<button type="button" class="wall" data-w="'+w[0]+'" style="background:'+w[1]+'" aria-label="خلفية"></button>'}).join('')+
+    '</div><p style="margin-top:16px;color:#555">النوافذ تتحرك بسحب شريط عنوانها، وتتكبر بزر ☐، وتتصغر بزر —، وتنقفل بزر ✕.</p></div>';
+  return '<div class="pad">قريبًا</div>';
+}
+function normalizeUrl(v){
+  v=v.trim();if(!v)return '';
+  if(/^https?:\/\//i.test(v))return v;
+  if(/^[^\s]+\.[^\s]{2,}(\/\S*)?$/.test(v))return 'https://'+v;
+  return 'https://www.bing.com/search?q='+encodeURIComponent(v);
+}
+function wireApp(id,win){
+  if(id==='browser'){
+    var addr=win.querySelector('#addr'),frame=win.querySelector('#webframe');
+    function go(){var u=normalizeUrl(addr.value);if(u){addr.value=u;frame.src=u}}
+    win.querySelector('#goBtn').addEventListener('click',go);
+    addr.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
+    win.querySelector('#extBtn').addEventListener('click',function(){
+      var u=normalizeUrl(addr.value);if(u)window.open(u,'_blank','noopener')});
+    win.querySelectorAll('.mark').forEach(function(m){m.addEventListener('click',function(){
+      addr.value=m.getAttribute('data-url');go()})});
+    go();
+  }
+  if(id==='files')win.querySelectorAll('[data-open]').forEach(function(f){
+    f.addEventListener('click',function(){openApp('browser');
+      var bw=openWins.browser;if(bw){var a=bw.querySelector('#addr');a.value=f.getAttribute('data-open');
+      bw.querySelector('#goBtn').click()}})});
+  if(id==='notes'){
+    var ta=win.querySelector('#notesArea');
+    try{ta.value=localStorage.getItem('sami-pc-notes')||''}catch(e){}
+    ta.addEventListener('input',function(){try{localStorage.setItem('sami-pc-notes',ta.value)}catch(e){}});
+  }
+  if(id==='calc'){
+    var disp=win.querySelector('#calcDisp'),expr='';
+    win.querySelectorAll('[data-k]').forEach(function(b){b.addEventListener('click',function(){
+      var k=b.getAttribute('data-k');
+      if(k==='C')expr='';
+      else if(k==='⌫')expr=expr.slice(0,-1);
+      else if(k==='='){
+        try{
+          var safe=expr.replace(/×/g,'*').replace(/÷/g,'/');
+          if(!/^[0-9+\-*/.() ]+$/.test(safe))throw 0;
+          expr=String(Math.round(Function('"use strict";return('+safe+')')()*1e10)/1e10);
+        }catch(e){expr='خطأ'}
+      }else expr=(expr==='خطأ'?'':expr)+k;
+      disp.textContent=expr||'0';
+    })});
+  }
+  if(id==='settings')win.querySelectorAll('.wall').forEach(function(w){
+    w.addEventListener('click',function(){desktop.className=w.getAttribute('data-w');
+      try{localStorage.setItem('sami-pc-wall',desktop.className)}catch(e){}})});
+}
+function focusWin(id){
+  var w=openWins[id];if(!w)return;w.style.display='flex';w.style.zIndex=++zTop;
+  document.querySelectorAll('.task').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-id')===id)});
+}
+function openApp(id){
+  if(openWins[id]){focusWin(id);return}
+  var app=APPS.filter(function(a){return a.id===id})[0];
+  var win=document.createElement('section');win.className='win';
+  var n=Object.keys(openWins).length;
+  win.style.top=(26+n*28)+'px';win.style.insetInlineStart=(120+n*34)+'px';
+  if(window.innerWidth<640){win.style.insetInlineStart='3vw';win.style.top=(12+n*22)+'px'}
+  win.innerHTML='<div class="titlebar"><span>'+app.e+'</span><span class="ttl">'+app.t+'</span>'+
+    '<button type="button" class="wbtn" data-a="min" aria-label="تصغير">—</button>'+
+    '<button type="button" class="wbtn" data-a="max" aria-label="تكبير">☐</button>'+
+    '<button type="button" class="wbtn close" data-a="close" aria-label="إغلاق">✕</button></div>'+
+    '<div class="body">'+appBody(id)+'</div>';
+  desktop.appendChild(win);openWins[id]=win;
+  var task=document.createElement('button');task.type='button';task.className='task';
+  task.setAttribute('data-id',id);task.textContent=app.e+' '+app.t;
+  task.addEventListener('click',function(){
+    if(win.style.display!=='none'&&+win.style.zIndex===zTop)win.style.display='none';else focusWin(id)});
+  document.getElementById('tasks').appendChild(task);
+  win.addEventListener('pointerdown',function(){focusWin(id)});
+  win.querySelector('[data-a="close"]').addEventListener('click',function(){
+    win.remove();task.remove();delete openWins[id]});
+  win.querySelector('[data-a="min"]').addEventListener('click',function(){win.style.display='none'});
+  win.querySelector('[data-a="max"]').addEventListener('click',function(){win.classList.toggle('max')});
+  var bar=win.querySelector('.titlebar'),drag=null;
+  bar.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.wbtn')||win.classList.contains('max'))return;
+    var r=win.getBoundingClientRect();
+    drag={dx:e.clientX-r.left,dy:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});
+  bar.addEventListener('pointermove',function(e){
+    if(!drag)return;
+    win.style.left=Math.max(-80,Math.min(window.innerWidth-90,e.clientX-drag.dx))+'px';
+    win.style.insetInlineStart='auto';
+    win.style.top=Math.max(0,Math.min(window.innerHeight-120,e.clientY-drag.dy))+'px'});
+  bar.addEventListener('pointerup',function(){drag=null});
+  wireApp(id,win);focusWin(id);
+}
+try{desktop.className=localStorage.getItem('sami-pc-wall')||''}catch(e){}
+function tick(){
+  var d=new Date();
+  document.getElementById('clock').innerHTML=
+    d.toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})+'<br>'+
+    d.toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'});
+}
+tick();setInterval(tick,20000);
+openApp('browser');
+</script>
+</body>
+</html>
