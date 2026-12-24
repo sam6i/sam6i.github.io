@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصمم الأيقونات الاحترافي</title>
+<meta name="description" content="صمم أيقونات احترافية وحملها PNG أو SVG">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#07080c;--panel:#11131a;--line:#262a38;--txt:#f5f7ff;--mut:#9aa3b8;--acc:#6d5cff}
+body{font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a2160 0,transparent 60%),radial-gradient(700px 420px at 0 110%,#063b3a 0,transparent 55%),var(--bg);color:var(--txt);min-height:100vh;padding:26px 16px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+header{text-align:center;margin-bottom:22px}
+h1{font-size:32px;margin-bottom:8px}
+.sub{color:var(--mut);line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 380px;gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:rgba(17,19,26,.92);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:16px;position:sticky;top:16px}
+@media(max-width:860px){.stage{position:static}}
+#preview{width:min(340px,80vw);height:min(340px,80vw);filter:drop-shadow(0 24px 44px rgba(0,0,0,.5))}
+.sizes{display:flex;gap:16px;align-items:flex-end;color:var(--mut);font-size:12px;text-align:center}
+.sizes svg{display:block;margin:0 auto 4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+button.ghost{background:#1b1f2b;border:1px solid var(--line);color:var(--txt)}
+button:active{transform:scale(.97)}
+h2{font-size:16px;margin:18px 0 10px}
+h2:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#1b1f2b;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:38px;height:38px;border-radius:12px;border:2px solid rgba(255,255,255,.18);cursor:pointer;padding:0}
+.sw.on{border-color:#fff;transform:scale(1.08)}
+.symbols{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.sym{background:#1b1f2b;border:1px solid var(--line);border-radius:14px;font-size:24px;padding:9px 0;color:#fff}
+.sym.on{border-color:var(--acc);background:#241d52}
+label{display:block;color:var(--mut);font-size:13px;margin:12px 0 6px}
+input[type=text]{width:100%;background:#0b0d13;color:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px;font-family:inherit}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input[type=color]{width:52px;height:40px;border:1px solid var(--line);border-radius:12px;background:#0b0d13;padding:3px;cursor:pointer}
+.colorrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.colorrow span{color:var(--mut);font-size:13px}
+.templates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tpl{background:#1b1f2b;border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer}
+.tpl svg{width:100%;height:auto;display:block}
+.tpl div{color:var(--mut);font-size:12px;text-align:center;margin-top:6px}
+nav{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+nav a{color:#fff;text-decoration:none;background:#11131a;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:15px}
+.note{color:var(--mut);font-size:13px;line-height:1.8;text-align:center}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2293099513345568" crossorigin="anonymous"></script>
+</head>
+<body>
+<main class="wrap">
+<header>
+<h1>🎨 مصمم الأيقونات الاحترافي</h1>
+<p class="sub">صمم أيقونتك بنفسك: الشكل والخلفية والرمز والألوان، ثم حمّلها PNG أو SVG بجودة عالية.</p>
+</header>
+
+<div class="grid">
+<section class="panel stage">
+<svg id="preview" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="معاينة الأيقونة"></svg>
+<div class="sizes">
+<div><svg class="mini" width="64" height="64" viewBox="0 0 512 512"></svg>64</div>
+<div><svg class="mini" width="40" height="40" viewBox="0 0 512 512"></svg>40</div>
+<div><svg class="mini" width="24" height="24" viewBox="0 0 512 512"></svg>24</div>
+</div>
+<div class="btns">
+<button type="button" id="dlPng1024">تحميل PNG ‏1024</button>
+<button type="button" id="dlPng512" class="ghost">PNG ‏512</button>
+<button type="button" id="dlSvg" class="ghost">SVG</button>
+<button type="button" id="randomBtn" class="ghost">🎲 تصميم عشوائي</button>
+</div>
+<p class="note">التصميم ينشأ في متصفحك، وما ينرسل لأي مكان.</p>
+</section>
+
+<section class="panel">
+<h2>قوالب جاهزة</h2>
+<div class="templates" id="templates"></div>
+
+<h2>شكل الأيقونة</h2>
+<div class="chips" id="shapes"></div>
+
+<h2>خلفية جاهزة</h2>
+<div class="swatches" id="bgs"></div>
+<div class="colorrow">
+<span>لون أول</span><input type="color" id="c1" value="#6d5cff">
+<span>لون ثاني</span><input type="color" id="c2" value="#00c2ff">
+</div>
+<label>زاوية التدرج</label>
+<input type="range" id="angle" min="0" max="360" value="135">
+<div class="chips" id="bgMode" style="margin-top:10px">
+<button type="button" class="chip on" data-v="gradient">تدرج</button>
+<button type="button" class="chip" data-v="solid">لون ثابت</button>
+</div>
+
+<h2>نقشة الخلفية</h2>
+<div class="chips" id="patterns"></div>
+
+<h2>الرمز</h2>
+<div class="symbols" id="symbols"></div>
+<label>أو اكتب حرفًا أو كلمة قصيرة بدل الرمز</label>
+<input type="text" id="text" maxlength="4" placeholder="مثال: S أو سامي">
+<div class="colorrow" style="margin-top:12px">
+<span>لون الرمز</span><input type="color" id="symColor" value="#ffffff">
+</div>
+<label>حجم الرمز</label>
+<input type="range" id="symSize" min="120" max="420" value="260">
+<label>موضع الرمز أفقيًا</label>
+<input type="range" id="symX" min="-90" max="90" value="0">
+<label>موضع الرمز عموديًا</label>
+<input type="range" id="symY" min="-90" max="90" value="0">
+<label>ظل الرمز</label>
+<input type="range" id="shadow" min="0" max="40" value="14">
+
+<h2>الإطار</h2>
+<label>سماكة الإطار</label>
+<input type="range" id="borderW" min="0" max="28" value="0">
+<div class="colorrow">
+<span>لون الإطار</span><input type="color" id="borderC" value="#ffffff">
+</div>
+</section>
+</div>
+
+<nav>
+<a href="index.html">الرئيسية</a>
+<a href="game.html?v=8">🎮 لعبة X و O</a>
+<a href="privacy.html">سياسة الخصوصية</a>
+<a href="contact.html">تواصل معي</a>
+</nav>
+</main>
+
+<script>
+var S={shape:'squircle',c1:'#6d5cff',c2:'#00c2ff',angle:135,mode:'gradient',pattern:'glow',
+symbol:'★',text:'',symColor:'#ffffff',symSize:260,symX:0,symY:0,shadow:14,borderW:0,borderC:'#ffffff'};
+var SHAPES=[['squircle','مربع ناعم'],['rounded','مربع دائري'],['circle','دائرة'],['hex','سداسي'],['shield','درع'],['diamond','معين']];
+var BGS=[['#6d5cff','#00c2ff'],['#ff512f','#dd2476'],['#11998e','#38ef7d'],['#f7971e','#ffd200'],
+['#232526','#414345'],['#8e2de2','#ff6a00'],['#000428','#004e92'],['#cb2d3e','#ef473a'],
+['#134e5e','#71b280'],['#ee9ca7','#ffdde1'],['#0f2027','#2c5364'],['#f12711','#f5af19']];
+var PATTERNS=[['none','بدون'],['glow','توهج'],['dots','نقاط'],['grid','شبكة'],['diag','خطوط مائلة'],['rings','دوائر']];
+var SYMBOLS=['★','♥','⚡','🔥','👑','🎮','⚽','🚀','💎','🌙','☀','✿','♞','⚔','🛡','🎧','📷','✈','🏆','💡','🔒','🎵','🍔','🐺'];
+var TEMPLATES=[
+{name:'ملكي',s:{shape:'squircle',c1:'#3a1c71',c2:'#d76d77',symbol:'👑',text:'',pattern:'glow'}},
+{name:'ناري',s:{shape:'rounded',c1:'#f12711',c2:'#f5af19',symbol:'🔥',text:'',pattern:'dots'}},
+{name:'قيمنق',s:{shape:'hex',c1:'#0f2027',c2:'#6d5cff',symbol:'🎮',text:'',pattern:'grid'}},
+{name:'ذهبي',s:{shape:'shield',c1:'#232526',c2:'#414345',symbol:'🏆',text:'',pattern:'rings',symColor:'#ffd200'}}];
+function shapePath(shape){
+  if(shape==='circle')return '<circle cx="256" cy="256" r="248"/>';
+  if(shape==='rounded')return '<rect x="16" y="16" width="480" height="480" rx="110"/>';
+  if(shape==='hex')return '<path d="M256 14 L466 135 L466 377 L256 498 L46 377 L46 135 Z"/>';
+  if(shape==='shield')return '<path d="M256 14 L452 84 V252 C452 376 372 452 256 498 C140 452 60 376 60 252 V84 Z"/>';
+  if(shape==='diamond')return '<path d="M256 14 L498 256 L256 498 L14 256 Z"/>';
+  return '<path d="M256 8 C380 8 504 132 504 256 C504 380 380 504 256 504 C132 504 8 380 8 256 C8 132 132 8 256 8 Z"/>';
+}
+function patternSVG(id){
+  if(S.pattern==='dots')return '<pattern id="pat'+id+'" width="44" height="44" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="5" fill="rgba(255,255,255,.22)"/></pattern>';
+  if(S.pattern==='grid')return '<pattern id="pat'+id+'" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/></pattern>';
+  if(S.pattern==='diag')return '<pattern id="pat'+id+'" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="36" fill="rgba(255,255,255,.14)"/></pattern>';
+  if(S.pattern==='rings')return '<pattern id="pat'+id+'" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="10"/></pattern>';
+  return '';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var uid=0;
+function iconSVG(){
+  uid++;var id=uid;
+  var rad=(S.angle-90)*Math.PI/180,x2=50+50*Math.cos(rad),y2=50+50*Math.sin(rad),x1=100-x2,y1=100-y2;
+  var fill=S.mode==='solid'?S.c1:'url(#g'+id+')';
+  var label=S.text.trim()||S.symbol;
+  var fs=S.text.trim()?Math.min(S.symSize,340/Math.max(1,label.length)*1.6):S.symSize;
+  var out='<defs><linearGradient id="g'+id+'" x1="'+x1+'%" y1="'+y1+'%" x2="'+x2+'%" y2="'+y2+'%">'+
+    '<stop offset="0%" stop-color="'+S.c1+'"/><stop offset="100%" stop-color="'+S.c2+'"/></linearGradient>'+
+    patternSVG(id)+
+    '<clipPath id="clip'+id+'">'+shapePath(S.shape)+'</clipPath>'+
+    '<filter id="sh'+id+'" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="'+Math.round(S.shadow/2)+'" stdDeviation="'+Math.round(S.shadow/2)+'" flood-color="rgba(0,0,0,.55)"/></filter></defs>';
+  out+='<g clip-path="url(#clip'+id+')">';
+  out+='<g fill="'+fill+'">'+shapePath(S.shape)+'</g>';
+  if(S.pattern==='glow')out+='<ellipse cx="150" cy="110" rx="300" ry="190" fill="rgba(255,255,255,.28)"/>';
+  else if(S.pattern!=='none')out+='<rect width="512" height="512" fill="url(#pat'+id+')"/>';
+  out+='<ellipse cx="256" cy="512" rx="330" ry="190" fill="rgba(0,0,0,.18)"/>';
+  out+='</g>';
+  if(S.borderW>0)out+='<g fill="none" stroke="'+S.borderC+'" stroke-width="'+S.borderW+'">'+shapePath(S.shape)+'</g>';
+  out+='<text x="'+(256+ +S.symX)+'" y="'+(256+ +S.symY)+'" text-anchor="middle" dominant-baseline="central" '+
+    'font-family="-apple-system,Segoe UI,Tahoma,Arial,sans-serif" font-weight="800" font-size="'+fs+'" fill="'+S.symColor+'" filter="url(#sh'+id+')">'+esc(label)+'</text>';
+  return out;
+}
+function render(){
+  var svg=iconSVG();
+  document.getElementById('preview').innerHTML=svg;
+  document.querySelectorAll('.mini').forEach(function(m){m.innerHTML=svg});
+}
+function chips(elId,items,key){
+  var el=document.getElementById(elId);
+  el.innerHTML=items.map(function(it){return '<button type="button" class="chip'+(S[key]===it[0]?' on':'')+'" data-v="'+it[0]+'">'+it[1]+'</button>'}).join('');
+  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[key]=b.getAttribute('data-v');
+    el.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});render()});
+}
+chips('shapes',SHAPES,'shape');chips('patterns',PATTERNS,'pattern');
+var bgsEl=document.getElementById('bgs');
+bgsEl.innerHTML=BGS.map(function(p,i){return '<button type="button" class="sw" data-i="'+i+'" title="خلفية" style="background:linear-gradient(135deg,'+p[0]+','+p[1]+')"></button>'}).join('');
+bgsEl.addEventListener('click',function(e){var b=e.target.closest('.sw');if(!b)return;var p=BGS[+b.getAttribute('data-i')];
+  S.c1=p[0];S.c2=p[1];document.getElementById('c1').value=p[0];document.getElementById('c2').value=p[1];
+  bgsEl.querySelectorAll('.sw').forEach(function(x){x.classList.toggle('on',x===b)});render()});
+var symEl=document.getElementById('symbols');
+symEl.innerHTML=SYMBOLS.map(function(s){return '<button type="button" class="sym'+(S.symbol===s?' on':'')+'" data-v="'+s+'">'+s+'</button>'}).join('');
+symEl.addEventListener('click',function(e){var b=e.target.closest('.sym');if(!b)return;S.symbol=b.getAttribute('data-v');S.text='';
+  document.getElementById('text').value='';
+  symEl.querySelectorAll('.sym').forEach(function(x){x.classList.toggle('on',x===b)});render()});
+document.getElementById('bgMode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.mode=b.getAttribute('data-v');
+  this.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});render()});
+[['c1','c1'],['c2','c2'],['angle','angle'],['text','text'],['symColor','symColor'],['symSize','symSize'],
+ ['symX','symX'],['symY','symY'],['shadow','shadow'],['borderW','borderW'],['borderC','borderC']].forEach(function(pair){
+  document.getElementById(pair[0]).addEventListener('input',function(){S[pair[1]]=this.value;render()});
+});
+function applyState(patch){
+  Object.assign(S,patch);
+  ['c1','c2','angle','text','symColor','symSize','symX','symY','shadow','borderW','borderC'].forEach(function(k){
+    var el=document.getElementById(k);if(el)el.value=S[k]});
+  chipsRefresh();render();
+}
+function chipsRefresh(){
+  [['shapes','shape'],['patterns','pattern']].forEach(function(pair){
+    document.querySelectorAll('#'+pair[0]+' .chip').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===S[pair[1]])})});
+  symEl.querySelectorAll('.sym').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===S.symbol&&!S.text)});
+}
+var tplEl=document.getElementById('templates');
+tplEl.innerHTML=TEMPLATES.map(function(t,i){return '<div class="tpl" data-i="'+i+'"><svg viewBox="0 0 512 512"></svg><div>'+t.name+'</div></div>'}).join('');
+TEMPLATES.forEach(function(t,i){var keep=JSON.parse(JSON.stringify(S));Object.assign(S,t.s);
+  tplEl.children[i].querySelector('svg').innerHTML=iconSVG();Object.assign(S,keep)});
+tplEl.addEventListener('click',function(e){var d=e.target.closest('.tpl');if(!d)return;
+  applyState(JSON.parse(JSON.stringify(TEMPLATES[+d.getAttribute('data-i')].s)))});
+document.getElementById('randomBtn').addEventListener('click',function(){
+  var p=BGS[Math.floor(Math.random()*BGS.length)];
+  applyState({shape:SHAPES[Math.floor(Math.random()*SHAPES.length)][0],c1:p[0],c2:p[1],
+    angle:Math.floor(Math.random()*360),pattern:PATTERNS[Math.floor(Math.random()*PATTERNS.length)][0],
+    symbol:SYMBOLS[Math.floor(Math.random()*SYMBOLS.length)],text:'',symColor:'#ffffff',
+    symSize:220+Math.floor(Math.random()*110),symX:0,symY:0});
+});
+function fullSVG(size){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 512 512">'+iconSVG()+'</svg>'}
+function download(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+function dlPNG(size){
+  var img=new Image();
+  img.onload=function(){var c=document.createElement('canvas');c.width=size;c.height=size;
+    c.getContext('2d').drawImage(img,0,0,size,size);
+    c.toBlob(function(b){download('icon-'+size+'.png',b)},'image/png')};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(fullSVG(size));
+}
+document.getElementById('dlPng1024').addEventListener('click',function(){dlPNG(1024)});
+document.getElementById('dlPng512').addEventListener('click',function(){dlPNG(512)});
+document.getElementById('dlSvg').addEventListener('click',function(){
+  download('icon.svg',new Blob([fullSVG(512)],{type:'image/svg+xml'}))});
+render();
+</script>
+</body>
+</html>
